@@ -1,0 +1,32 @@
+# Root pyproject.toml — dev tooling only, not an installable package.
+# Each service has its own pyproject.toml for runtime dependencies.
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+# E/W = pycodestyle, F = pyflakes, I = isort, UP = pyupgrade
+select = ["E", "W", "F", "I", "UP"]
+ignore = []
+
+[tool.ruff.lint.isort]
+# Ensures shared/ imports are grouped correctly alongside third-party libs
+known-first-party = ["shared"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+# Allows mypy to follow imports into the shared/ package
+explicit_package_bases = true
+mypy_path = "."
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+# Discover tests in every service subfolder
+testpaths = ["services", "shared"]
+
+[build-system]
+# Required by pyproject.toml spec even when not building a package
+requires = ["setuptools"]
+build-backend = "setuptools.backends.legacy:build"
