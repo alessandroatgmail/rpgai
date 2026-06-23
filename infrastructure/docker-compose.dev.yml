@@ -1,0 +1,22 @@
+# Development overrides — use together with docker-compose.yml:
+# docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+
+services:
+
+  player-service:
+    # Mount source code so changes are reflected without rebuilding the image
+    volumes:
+      - ../services/player-service:/app
+      - ../shared:/app/shared    # shared/ must be visible inside the container
+    command: uvicorn app.main:app --reload --host 0.0.0.0 --port 8080
+    environment:
+      - LOG_LEVEL=debug
+
+  world-service:
+    volumes:
+      - ../services/world-service:/app
+      - ../shared:/app/shared
+      - ../content:/app/content:ro
+    command: uvicorn app.main:app --reload --host 0.0.0.0 --port 8080
+    environment:
+      - LOG_LEVEL=debug
